@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Data Pengiriman{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+  <div><h2 class="mb-1">Data Keterlambatan Pengiriman</h2><div class="text-muted">Studi kasus klasifikasi pengiriman tepat waktu atau terlambat.</div></div>
+  <div class="d-flex gap-2">
+    <a class="btn btn-primary" href="{{ url_for('tambah') }}">+ Tambah Data</a>
+    <form method="post" action="{{ url_for('generate_data') }}" onsubmit="return confirm('Buat 1.000 data simulasi?');">
+      <button class="btn btn-success">Generate 1.000 Data</button>
+    </form>
+  </div>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-md-4"><div class="card p-3"><div class="text-muted">Total Pengiriman</div><div class="display-6 fw-bold">{{ total }}</div></div></div>
+  <div class="col-md-4"><div class="card p-3"><div class="text-muted">Tepat Waktu</div><div class="display-6 fw-bold text-success">{{ tepat }}</div></div></div>
+  <div class="col-md-4"><div class="card p-3"><div class="text-muted">Terlambat</div><div class="display-6 fw-bold text-danger">{{ terlambat }}</div></div></div>
+</div>
+<div class="card p-3">
+  <div class="d-flex justify-content-between flex-wrap gap-2 mb-2"><h5 class="mb-0">Daftar Pengiriman</h5><small class="text-muted">Menampilkan maksimal 100 data terbaru</small></div>
+  {% if data %}
+  <div class="table-responsive"><table class="table table-striped table-hover">
+    <thead class="table-dark"><tr><th>ID</th><th>Kode</th><th>Tanggal</th><th>Asal</th><th>Tujuan</th><th>Jarak</th><th>Cuaca</th><th>Lalu lintas</th><th>Status</th><th>Aksi</th></tr></thead>
+    <tbody>{% for x in data %}
+      <tr><td>{{ x.id }}</td><td>{{ x.kode_pesanan }}</td><td>{{ x.tanggal_kirim }}</td><td>{{ x.kota_asal }}</td><td>{{ x.kota_tujuan }}</td><td>{{ "%.1f"|format(x.jarak_km) }} km</td><td>{{ x.cuaca }}</td><td>{{ x.kondisi_lalu_lintas }}</td>
+      <td>{% if x.status_pengiriman == 'Terlambat' %}<span class="badge bg-danger">Terlambat</span>{% else %}<span class="badge bg-success">Tepat Waktu</span>{% endif %}</td>
+      <td><a class="btn btn-sm btn-warning" href="{{ url_for('edit', id=x.id) }}">Edit</a>
+      <form class="d-inline" method="post" action="{{ url_for('hapus', id=x.id) }}" onsubmit="return confirm('Yakin menghapus data ini?');"><button class="btn btn-sm btn-danger">Hapus</button></form></td></tr>
+    {% endfor %}</tbody>
+  </table></div>
+  {% else %}
+  <div class="text-center py-5"><h5>Belum ada data pengiriman</h5><p class="text-muted">Klik tombol Generate 1.000 Data untuk membuat data simulasi awal.</p></div>
+  {% endif %}
+</div>
+{% endblock %}

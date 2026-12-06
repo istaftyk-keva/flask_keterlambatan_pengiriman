@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card p-4">
+  <h3 class="mb-3">{{ title }}</h3>
+  <form method="post">
+    <div class="row g-3">
+      <div class="col-md-4"><label class="form-label">Kode Pesanan</label><input class="form-control" name="kode_pesanan" required value="{{ item.get('kode_pesanan','') }}"></div>
+      <div class="col-md-4"><label class="form-label">Tanggal Kirim</label><input class="form-control" type="date" name="tanggal_kirim" required value="{{ item.get('tanggal_kirim','') }}"></div>
+      <div class="col-md-4"><label class="form-label">Kota Asal</label><input class="form-control" name="kota_asal" required value="{{ item.get('kota_asal','') }}"></div>
+      <div class="col-md-4"><label class="form-label">Kota Tujuan</label><input class="form-control" name="kota_tujuan" required value="{{ item.get('kota_tujuan','') }}"></div>
+      <div class="col-md-4"><label class="form-label">Jarak (km)</label><input class="form-control" type="number" min="0.1" step="0.01" name="jarak_km" required value="{{ item.get('jarak_km','') }}"></div>
+      <div class="col-md-4"><label class="form-label">Berat Paket (kg)</label><input class="form-control" type="number" min="0.1" step="0.01" name="berat_kg" required value="{{ item.get('berat_kg','') }}"></div>
+      <div class="col-md-4"><label class="form-label">Cuaca</label><select class="form-select" name="cuaca" required>{% for v in ['Cerah','Berawan','Hujan'] %}<option {% if item.get('cuaca')==v %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>
+      <div class="col-md-4"><label class="form-label">Kondisi Lalu Lintas</label><select class="form-select" name="kondisi_lalu_lintas" required>{% for v in ['Rendah','Sedang','Tinggi'] %}<option {% if item.get('kondisi_lalu_lintas')==v %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>
+      <div class="col-md-4"><label class="form-label">Pengalaman Kurir (tahun)</label><input class="form-control" type="number" min="0" step="0.1" name="pengalaman_kurir_tahun" required value="{{ item.get('pengalaman_kurir_tahun','') }}"></div>
+      <div class="col-md-4"><label class="form-label">Jam Pengiriman (0-23)</label><input class="form-control" type="number" min="0" max="23" name="jam_pengiriman" required value="{{ item.get('jam_pengiriman','') }}"></div>
+      <div class="col-md-4"><label class="form-label">Jenis Layanan</label><select class="form-select" name="jenis_layanan" required>{% for v in ['Reguler','Kilat','Ekonomi'] %}<option {% if item.get('jenis_layanan')==v %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>
+      <div class="col-md-4"><label class="form-label">Status Pengiriman</label><select class="form-select" name="status_pengiriman" required>{% for v in ['Tepat Waktu','Terlambat'] %}<option {% if item.get('status_pengiriman')==v %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>
+    </div>
+    <div class="mt-4"><button class="btn btn-primary">Simpan</button> <a class="btn btn-secondary" href="{{ url_for('index') }}">Kembali</a></div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-1">Visualisasi Data Pengiriman</h2><p class="text-muted mb-4">Grafik dibuat dari data yang tersimpan di MySQL. Total data: <b>{{ total }}</b>.</p>
+<div class="row g-4">
+  <div class="col-lg-6"><div class="card p-3"><h5>1. Bar Chart — Jumlah Status Pengiriman</h5><div class="chart-box"><canvas id="barChart"></canvas></div></div></div>
+  <div class="col-lg-6"><div class="card p-3"><h5>2. Pie Chart — Jenis Layanan</h5><div class="chart-box"><canvas id="pieChart"></canvas></div></div></div>
+  <div class="col-lg-6"><div class="card p-3"><h5>3. Line Chart — Jumlah Pengiriman per Bulan</h5><div class="chart-box"><canvas id="lineChart"></canvas></div></div></div>
+  <div class="col-lg-6"><div class="card p-3"><h5>4. Histogram — Distribusi Jarak Pengiriman</h5><div class="chart-box"><canvas id="histChart"></canvas></div></div></div>
+</div>
+<script>
+const barLabels={{ bar_labels|tojson }}; const barValues={{ bar_values|tojson }};
+const pieLabels={{ pie_labels|tojson }}; const pieValues={{ pie_values|tojson }};
+const lineLabels={{ line_labels|tojson }}; const lineValues={{ line_values|tojson }};
+const histLabels={{ hist_labels|tojson }}; const histValues={{ hist_values|tojson }};
+new Chart(document.getElementById('barChart'), {type:'bar',data:{labels:barLabels,datasets:[{label:'Jumlah pengiriman',data:barValues}]},options:{responsive:true,maintainAspectRatio:false}});
+new Chart(document.getElementById('pieChart'), {type:'pie',data:{labels:pieLabels,datasets:[{data:pieValues}]},options:{responsive:true,maintainAspectRatio:false}});
+new Chart(document.getElementById('lineChart'), {type:'line',data:{labels:lineLabels,datasets:[{label:'Jumlah pengiriman',data:lineValues,tension:.25,fill:false}]},options:{responsive:true,maintainAspectRatio:false}});
+new Chart(document.getElementById('histChart'), {type:'bar',data:{labels:histLabels,datasets:[{label:'Frekuensi',data:histValues}]},options:{responsive:true,maintainAspectRatio:false,scales:{x:{title:{display:true,text:'Rentang jarak'}},y:{title:{display:true,text:'Frekuensi'}}}}});
+</script>
+{% endblock %}
